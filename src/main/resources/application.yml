@@ -1,0 +1,382 @@
+# ============================================================================
+# API GATEWAY SERVICE - COMPLETE CONFIGURATION
+# ============================================================================
+
+# ============================================================================
+# SERVER CONFIGURATION
+# ============================================================================
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: ${SERVER_SHUTDOWN:graceful}
+  
+  # Netty configuration (Gateway uses Netty, not Tomcat!)
+  netty:
+    connection-timeout: ${SERVER_NETTY_CONNECTION_TIMEOUT:45s}
+    idle-timeout: ${SERVER_NETTY_IDLE_TIMEOUT:60s}
+
+# ============================================================================
+# SPRING CONFIGURATION
+# ============================================================================
+spring:
+  application:
+    name: ${SPRING_APPLICATION_NAME:gateway-service}
+  
+  # IMPORTANT: Gateway is REACTIVE, no MVC!
+  main:
+    web-application-type: reactive
+    banner-mode: console
+  
+  lifecycle:
+    timeout-per-shutdown-phase: ${SPRING_LIFECYCLE_TIMEOUT:30s}
+  
+  # Jackson (for JSON)
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    time-zone: UTC
+    default-property-inclusion: non_null
+  
+  # ============================================================================
+  # SPRING CLOUD GATEWAY CONFIGURATION
+  # ============================================================================
+  cloud:
+    discovery:
+        locator:
+          enabled: ${GATEWAY_DISCOVERY_LOCATOR_ENABLED:true}
+          lower-case-service-id: ${GATEWAY_DISCOVERY_LOWER_CASE:true}
+          
+    # Gateway Configuration
+    gateway:
+      # Enable gateway
+      enabled: ${GATEWAY_ENABLED:true}
+      
+      # Discovery Locator (Auto-route by service name)
+      discovery:
+        locator:
+          enabled: ${GATEWAY_DISCOVERY_LOCATOR_ENABLED:true}
+          lower-case-service-id: ${GATEWAY_DISCOVERY_LOWER_CASE:true}
+          # URL pattern: http://gateway:8080/{service-name}/**
+      
+      # Global CORS Configuration
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: ${GATEWAY_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:4200,http://localhost:8080}
+            allowed-methods: ${GATEWAY_CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS,PATCH}
+            allowed-headers: ${GATEWAY_CORS_ALLOWED_HEADERS:*}
+            allow-credentials: ${GATEWAY_CORS_ALLOW_CREDENTIALS:true}
+            max-age: ${GATEWAY_CORS_MAX_AGE:3600}
+      
+      # Default Filters (Applied to ALL routes)
+      default-filters:
+        # Add request/response headers
+        - AddRequestHeader=X-Gateway-Request, Gateway-${spring.application.name}
+        - AddResponseHeader=X-Gateway-Response, Gateway-${spring.application.name}
+        
+        # Remove hop-by-hop headers
+        - RemoveRequestHeader=Cookie
+        - RemoveResponseHeader=Set-Cookie
+        
+        # Circuit Breaker (Resilience4j)
+        - name: CircuitBreaker
+          args:
+            name: ${GATEWAY_CIRCUIT_BREAKER_NAME:defaultCircuitBreaker}
+            fallbackUri: ${GATEWAY_CIRCUIT_BREAKER_FALLBACK:forward:/fallback}
+        
+        # Retry
+        - name: Retry
+          args:
+            retries: ${GATEWAY_RETRY_ATTEMPTS:3}
+            statuses: ${GATEWAY_RETRY_STATUSES:BAD_GATEWAY,SERVICE_UNAVAILABLE}
+            methods: ${GATEWAY_RETRY_METHODS:GET,POST}
+            backoff:
+              firstBackoff: ${GATEWAY_RETRY_FIRST_BACKOFF:50ms}
+              maxBackoff: ${GATEWAY_RETRY_MAX_BACKOFF:500ms}
+              factor: ${GATEWAY_RETRY_FACTOR:2}
+              basedOnPreviousValue: ${GATEWAY_RETRY_BASED_ON_PREVIOUS:true}
+      
+      # HTTP Client Configuration
+      httpclient:
+        connect-timeout: ${GATEWAY_HTTP_CLIENT_CONNECT_TIMEOUT:45000}
+        response-timeout: ${GATEWAY_HTTP_CLIENT_RESPONSE_TIMEOUT:60s}
+        pool:
+          type: ${GATEWAY_HTTP_CLIENT_POOL_TYPE:ELASTIC}
+          max-connections: ${GATEWAY_HTTP_CLIENT_MAX_CONNECTIONS:500}
+          max-idle-time: ${GATEWAY_HTTP_CLIENT_MAX_IDLE_TIME:30s}
+      
+      # Metrics
+      metrics:
+        enabled: ${GATEWAY_METRICS_ENABLED:true}
+    
+    # ========================================================================
+    # SERVICE DISCOVERY (Kubernetes)
+    # ========================================================================
+    kubernetes:
+      enabled: ${SPRING_CLOUD_KUBERNETES_ENABLED:false}
+      reload:
+        enabled: ${SPRING_CLOUD_KUBERNETES_RELOAD_ENABLED:false}
+      discovery:
+        enabled: ${SPRING_CLOUD_KUBERNETES_DISCOVERY_ENABLED:false}
+        all-namespaces: ${SPRING_CLOUD_KUBERNETES_DISCOVERY_ALL_NAMESPACES:false}
+        service-labels:
+          spring-boot: "true"
+      config:
+        enabled: ${SPRING_CLOUD_KUBERNETES_CONFIG_ENABLED:false}
+      secrets:
+        enabled: ${SPRING_CLOUD_KUBERNETES_SECRETS_ENABLED:false}
+    
+    # ========================================================================
+    # LOAD BALANCER
+    # ========================================================================
+    loadbalancer:
+      # Enable Spring Cloud LoadBalancer
+      enabled: ${LOADBALANCER_ENABLED:true}
+      
+      # Ribbon disabled (legacy)
+      ribbon:
+        enabled: ${LOADBALANCER_RIBBON_ENABLED:false}
+      
+      # Health check
+      health-check:
+        interval: ${LOADBALANCER_HEALTH_CHECK_INTERVAL:30s}
+        path:
+          default: ${LOADBALANCER_HEALTH_CHECK_PATH:/actuator/health}
+      
+      # Cache
+      cache:
+        enabled: ${LOADBALANCER_CACHE_ENABLED:true}
+        ttl: ${LOADBALANCER_CACHE_TTL:35s}
+        capacity: ${LOADBALANCER_CACHE_CAPACITY:256}
+  
+  # ============================================================================
+  # REDIS CONFIGURATION (for Rate Limiting)
+  # ============================================================================
+  data:
+    redis:
+      # Connection
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      
+      # Timeouts
+      timeout: ${REDIS_TIMEOUT:2000ms}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:5000ms}
+
+      # # SSL (for production)
+      # ssl:
+      #   enabled: ${REDIS_SSL_ENABLED:false}
+      
+      # Lettuce (reactive client)
+      lettuce:
+        pool:
+          enabled: true
+          max-active: ${REDIS_POOL_MAX_ACTIVE:20}
+          max-idle: ${REDIS_POOL_MAX_IDLE:10}
+          min-idle: ${REDIS_POOL_MIN_IDLE:5}
+          max-wait: ${REDIS_POOL_MAX_WAIT:2000ms}
+        shutdown-timeout: ${REDIS_SHUTDOWN_TIMEOUT:100ms}
+
+# ============================================================================
+# RESILIENCE4J CONFIGURATION
+# ============================================================================
+resilience4j:
+  # Circuit Breaker
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: ${RESILIENCE_CB_SLIDING_WINDOW_SIZE:100}
+        sliding-window-type: ${RESILIENCE_CB_SLIDING_WINDOW_TYPE:COUNT_BASED}
+        minimum-number-of-calls: ${RESILIENCE_CB_MIN_CALLS:10}
+        permitted-number-of-calls-in-half-open-state: ${RESILIENCE_CB_HALF_OPEN_CALLS:5}
+        automatic-transition-from-open-to-half-open-enabled: ${RESILIENCE_CB_AUTO_TRANSITION:true}
+        wait-duration-in-open-state: ${RESILIENCE_CB_WAIT_DURATION:30s}
+        failure-rate-threshold: ${RESILIENCE_CB_FAILURE_RATE:50}
+        slow-call-rate-threshold: ${RESILIENCE_CB_SLOW_CALL_RATE:100}
+        slow-call-duration-threshold: ${RESILIENCE_CB_SLOW_CALL_DURATION:5s}
+    
+    instances:
+      defaultCircuitBreaker:
+        base-config: default
+  
+  # Time Limiter
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: ${RESILIENCE_TIMELIMITER_TIMEOUT:10s}
+        cancel-running-future: ${RESILIENCE_TIMELIMITER_CANCEL:true}
+    
+    instances:
+      defaultCircuitBreaker:
+        base-config: default
+
+# ============================================================================
+# MANAGEMENT & ACTUATOR
+# ============================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS_INCLUDE:health,info,metrics,prometheus,gateway}
+      base-path: ${MANAGEMENT_BASE_PATH:/actuator}
+  
+  endpoint:
+    health:
+      enabled: true
+      show-details: always
+      probes:
+        enabled: true
+    
+    gateway:
+      enabled: ${MANAGEMENT_GATEWAY_ENDPOINT_ENABLED:true}
+  
+  health:
+    circuitbreakers:
+      enabled: ${MANAGEMENT_HEALTH_CIRCUIT_BREAKERS:true}
+    ratelimiters:
+      enabled: ${MANAGEMENT_HEALTH_RATE_LIMITERS:true}
+  
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      environment: ${ENVIRONMENT:local}
+    export:
+      prometheus:
+        enabled: ${METRICS_PROMETHEUS_ENABLED:true}
+
+# ============================================================================
+# LOGGING
+# ============================================================================
+logging:
+  level:
+    root: ${LOGGING_LEVEL_ROOT:INFO}
+    com.adycode: ${LOGGING_LEVEL_APP:DEBUG}
+    org.springframework.cloud.gateway: ${LOGGING_LEVEL_GATEWAY:DEBUG}
+    org.springframework.cloud.loadbalancer: ${LOGGING_LEVEL_LOADBALANCER:DEBUG}
+    reactor.netty: ${LOGGING_LEVEL_NETTY:INFO}
+  
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %highlight(%-5level) %cyan(%logger{36}) - %msg%n"
+  
+  file:
+    name: ${LOGGING_FILE_NAME:logs/gateway-service.log}
+    max-size: ${LOGGING_FILE_MAX_SIZE:10MB}
+    max-history: ${LOGGING_FILE_MAX_HISTORY:7}
+
+# ============================================================================
+# INFO
+# ============================================================================
+info:
+  app:
+    name: ${spring.application.name}
+    description: API Gateway with Spring Cloud Gateway
+    version: 1.0.0
+  company:
+    name: AdyCode
+    website: https://adycode.com
+
+# ============================================================================
+# SPRINGDOC (Swagger Aggregation)
+# ============================================================================
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_ENABLED:true}
+    path: ${SPRINGDOC_API_DOCS_PATH:/v3/api-docs}
+  
+  swagger-ui:
+    enabled: ${SPRINGDOC_SWAGGER_UI_ENABLED:true}
+    path: ${SPRINGDOC_SWAGGER_UI_PATH:/swagger-ui.html}
+    config-url: ${SPRINGDOC_CONFIG_URL:/v3/api-docs/swagger-config}
+    urls:
+      - name: Gateway Service
+        url: /v3/api-docs
+      - name: Discovery Service
+        url: /discovery-service/v3/api-docs
+      - name: User Service
+        url: /user-service/v3/api-docs
+      - name: Order Service
+        url: /order-service/v3/api-docs
+
+# ============================================================================
+# CUSTOM GATEWAY PROPERTIES (Renamed to avoid conflict)
+# ============================================================================
+custom-gateway:
+  enabled: ${CUSTOM_GATEWAY_ENABLED:true}
+  
+  # Rate Limiting
+  rate-limit:
+    enabled: ${CUSTOM_GATEWAY_RATE_LIMIT_ENABLED:true}
+    default-limit: ${CUSTOM_GATEWAY_RATE_LIMIT_DEFAULT:100}
+    default-refresh-interval: ${CUSTOM_GATEWAY_RATE_LIMIT_REFRESH:1}
+    redis-key-prefix: ${CUSTOM_GATEWAY_RATE_LIMIT_PREFIX:gateway:rate-limit:}
+  
+  # Circuit Breaker
+  circuit-breaker:
+    enabled: ${CUSTOM_GATEWAY_CIRCUIT_BREAKER_ENABLED:true}
+    sliding-window-size: ${CUSTOM_GATEWAY_CB_WINDOW_SIZE:100}
+    minimum-number-of-calls: ${CUSTOM_GATEWAY_CB_MIN_CALLS:10}
+    failure-rate-threshold: ${CUSTOM_GATEWAY_CB_FAILURE_RATE:50}
+    wait-duration-in-open-state: ${CUSTOM_GATEWAY_CB_WAIT_DURATION:30}
+  
+  # CORS
+  cors:
+    enabled: ${CUSTOM_GATEWAY_CORS_ENABLED:true}
+    allowed-origins:
+      - ${CUSTOM_GATEWAY_CORS_ORIGIN_1:http://localhost:3000}
+      - ${CUSTOM_GATEWAY_CORS_ORIGIN_2:http://localhost:4200}
+    allowed-methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - OPTIONS
+      - PATCH
+    allowed-headers:
+      - "*"
+    allow-credentials: ${CUSTOM_GATEWAY_CORS_CREDENTIALS:true}
+    max-age: ${CUSTOM_GATEWAY_CORS_MAX_AGE:3600}
+
+# ============================================================================
+# PROFILES
+# ============================================================================
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+  cloud:
+    kubernetes:
+      enabled: false
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+
+logging:
+  level:
+    com.adycode: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+
+---
+# Kubernetes Profile
+spring:
+  config:
+    activate:
+      on-profile: kubernet
+  cloud:
+    kubernetes:
+      enabled: true
+      discovery:
+        enabled: true
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.adycode: INFO
+    org.springframework.cloud.gateway: INFO

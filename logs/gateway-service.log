@@ -1,0 +1,596 @@
+2025-11-24T00:00:39.896+07:00  INFO 308672 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 308672 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:00:39.908+07:00 DEBUG 308672 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:00:39.910+07:00  INFO 308672 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:00:43.112+07:00  INFO 308672 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:00:43.116+07:00  INFO 308672 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:00:43.186+07:00  INFO 308672 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:00:43.823+07:00  INFO 308672 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6d92e3d3-ddef-3ea8-8d6a-099d97d99353
+2025-11-24T00:00:44.424+07:00  INFO 308672 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:00:44.914+07:00  WARN 308672 --- [gateway-service] [main] onfigReactiveWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayInfoController' defined in file [/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes/com/adycode/gateway/controller/GatewayInfoController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'cachedCompositeRouteLocator' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'cachedCompositeRouteLocator' parameter 0: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+2025-11-24T00:00:44.938+07:00  INFO 308672 --- [gateway-service] [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-11-24T00:00:44.964+07:00 ERROR 308672 --- [gateway-service] [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayInfoController' defined in file [/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes/com/adycode/gateway/controller/GatewayInfoController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'cachedCompositeRouteLocator' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'cachedCompositeRouteLocator' parameter 0: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1395) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1232) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1228) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1194) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:990) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.boot.web.reactive.context.ReactiveWebServerApplicationContext.refresh(ReactiveWebServerApplicationContext.java:66) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.4.12.jar:3.4.12]
+	at com.adycode.gateway.GatewayApplication.main(GatewayApplication.java:27) ~[classes/:na]
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'cachedCompositeRouteLocator' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'cachedCompositeRouteLocator' parameter 0: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1770) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 21 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.addCandidateEntry(DefaultListableBeanFactory.java:2022) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.findAutowireCandidates(DefaultListableBeanFactory.java:1985) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeanCollection(DefaultListableBeanFactory.java:1875) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeans(DefaultListableBeanFactory.java:1843) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1719) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 35 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:200) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:89) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:169) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 53 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:227) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1623) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1581) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:564) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:393) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:386) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1293) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.cloud.gateway.route.builder.UriSpec.getBean(UriSpec.java:78) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at org.springframework.cloud.gateway.route.builder.GatewayFilterSpec.requestRateLimiter(GatewayFilterSpec.java:653) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at com.adycode.gateway.config.GatewayRouteConfig.lambda$customRouteLocator$9(GatewayRouteConfig.java:81) ~[classes/:na]
+	at org.springframework.cloud.gateway.route.builder.BooleanSpec.filters(BooleanSpec.java:76) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at com.adycode.gateway.config.GatewayRouteConfig.lambda$customRouteLocator$10(GatewayRouteConfig.java:78) ~[classes/:na]
+	at org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder$Builder.route(RouteLocatorBuilder.java:70) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at com.adycode.gateway.config.GatewayRouteConfig.customRouteLocator(GatewayRouteConfig.java:76) ~[classes/:na]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$0.CGLIB$customRouteLocator$0(<generated>) ~[classes/:na]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-6.2.14.jar:6.2.14]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:400) ~[spring-context-6.2.14.jar:6.2.14]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$0.customRouteLocator(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:172) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 56 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:489) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1770) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 86 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter]: Factory method 'redisRateLimiter' threw exception with message: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:200) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:89) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:169) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 100 common frames omitted
+Caused by: java.lang.IllegalArgumentException: BurstCapacity(1) must be greater than or equal than replenishRate(100)
+	at org.springframework.util.Assert.isTrue(Assert.java:116) ~[spring-core-6.2.14.jar:6.2.14]
+	at org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter$Config.setBurstCapacity(RedisRateLimiter.java:335) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter.<init>(RedisRateLimiter.java:134) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at com.adycode.gateway.config.GatewayRouteConfig.redisRateLimiter(GatewayRouteConfig.java:196) ~[classes/:na]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$0.CGLIB$redisRateLimiter$2(<generated>) ~[classes/:na]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-6.2.14.jar:6.2.14]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:400) ~[spring-context-6.2.14.jar:6.2.14]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$0.redisRateLimiter(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:172) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 103 common frames omitted
+
+2025-11-24T00:16:15.255+07:00  INFO 318999 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 318999 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:16:15.259+07:00 DEBUG 318999 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:16:15.260+07:00  INFO 318999 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:16:17.372+07:00  INFO 318999 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:16:17.377+07:00  INFO 318999 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:16:17.441+07:00  INFO 318999 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 28 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:16:18.062+07:00  INFO 318999 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T00:16:18.628+07:00  INFO 318999 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:16:18.971+07:00  INFO 318999 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T00:16:19.223+07:00  WARN 318999 --- [gateway-service] [main] onfigReactiveWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayInfoController' defined in file [/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes/com/adycode/gateway/controller/GatewayInfoController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'cachedCompositeRouteLocator' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'cachedCompositeRouteLocator' parameter 0: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+2025-11-24T00:16:19.268+07:00  INFO 318999 --- [gateway-service] [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-11-24T00:16:19.295+07:00 ERROR 318999 --- [gateway-service] [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'gatewayInfoController' defined in file [/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes/com/adycode/gateway/controller/GatewayInfoController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'cachedCompositeRouteLocator' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'cachedCompositeRouteLocator' parameter 0: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1395) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1232) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1228) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1194) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:990) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.boot.web.reactive.context.ReactiveWebServerApplicationContext.refresh(ReactiveWebServerApplicationContext.java:66) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.4.12.jar:3.4.12]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.4.12.jar:3.4.12]
+	at com.adycode.gateway.GatewayApplication.main(GatewayApplication.java:27) ~[classes/:na]
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'cachedCompositeRouteLocator' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'cachedCompositeRouteLocator' parameter 0: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1770) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 21 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'customRouteLocator' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.addCandidateEntry(DefaultListableBeanFactory.java:2022) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.findAutowireCandidates(DefaultListableBeanFactory.java:1985) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeanCollection(DefaultListableBeanFactory.java:1875) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeans(DefaultListableBeanFactory.java:1843) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1719) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 35 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.cloud.gateway.route.RouteLocator]: Factory method 'customRouteLocator' threw exception with message: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:200) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:89) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:169) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 53 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'requestRateLimiterGatewayFilterFactory' defined in class path resource [org/springframework/cloud/gateway/config/GatewayAutoConfiguration.class]: Unsatisfied dependency expressed through method 'requestRateLimiterGatewayFilterFactory' parameter 0: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:227) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1623) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1581) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:564) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:393) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:386) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1293) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.cloud.gateway.route.builder.UriSpec.getBean(UriSpec.java:78) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at org.springframework.cloud.gateway.route.builder.GatewayFilterSpec.requestRateLimiter(GatewayFilterSpec.java:653) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at com.adycode.gateway.config.GatewayRouteConfig.lambda$customRouteLocator$5(GatewayRouteConfig.java:49) ~[classes/:na]
+	at org.springframework.cloud.gateway.route.builder.BooleanSpec.filters(BooleanSpec.java:76) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at com.adycode.gateway.config.GatewayRouteConfig.lambda$customRouteLocator$6(GatewayRouteConfig.java:46) ~[classes/:na]
+	at org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder$Builder.route(RouteLocatorBuilder.java:70) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at com.adycode.gateway.config.GatewayRouteConfig.customRouteLocator(GatewayRouteConfig.java:44) ~[classes/:na]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$0.CGLIB$customRouteLocator$2(<generated>) ~[classes/:na]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-6.2.14.jar:6.2.14]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:400) ~[spring-context-6.2.14.jar:6.2.14]
+	at com.adycode.gateway.config.GatewayRouteConfig$$SpringCGLIB$$0.customRouteLocator(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:172) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 56 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'redisRateLimiter' defined in class path resource [com/adycode/gateway/config/GatewayRouteConfig.class]: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:614) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1770) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 86 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'reactiveStringRedisTemplate' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/RedisReactiveAutoConfiguration.class]: Unsatisfied dependency expressed through method 'reactiveStringRedisTemplate' parameter 0: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:227) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1623) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1581) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:564) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:393) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:386) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1293) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.cloud.gateway.filter.ratelimit.RedisRateLimiter.setApplicationContext(RedisRateLimiter.java:212) ~[spring-cloud-gateway-server-4.2.0.jar:4.2.0]
+	at org.springframework.context.support.ApplicationContextAwareProcessor.invokeAwareInterfaces(ApplicationContextAwareProcessor.java:110) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.context.support.ApplicationContextAwareProcessor.postProcessBeforeInitialization(ApplicationContextAwareProcessor.java:85) ~[spring-context-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:429) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1818) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 96 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'redisConnectionFactory' defined in class path resource [org/springframework/boot/autoconfigure/data/redis/LettuceConnectionConfiguration.class]: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1770) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:913) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 117 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory]: Factory method 'redisConnectionFactory' threw exception with message: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:200) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:89) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:169) ~[spring-beans-6.2.14.jar:6.2.14]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 131 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: org/apache/commons/pool2/impl/GenericObjectPoolConfig
+	at org.springframework.data.redis.connection.lettuce.LettucePoolingClientConfiguration$LettucePoolingClientConfigurationBuilder.<init>(LettucePoolingClientConfiguration.java:94) ~[spring-data-redis-3.4.12.jar:3.4.12]
+	at org.springframework.data.redis.connection.lettuce.LettucePoolingClientConfiguration.builder(LettucePoolingClientConfiguration.java:51) ~[spring-data-redis-3.4.12.jar:3.4.12]
+	at org.springframework.boot.autoconfigure.data.redis.LettuceConnectionConfiguration$PoolBuilderFactory.createBuilder(LettuceConnectionConfiguration.java:227) ~[spring-boot-autoconfigure-3.4.12.jar:3.4.12]
+	at org.springframework.boot.autoconfigure.data.redis.LettuceConnectionConfiguration.createBuilder(LettuceConnectionConfiguration.java:149) ~[spring-boot-autoconfigure-3.4.12.jar:3.4.12]
+	at org.springframework.boot.autoconfigure.data.redis.LettuceConnectionConfiguration.getLettuceClientConfiguration(LettuceConnectionConfiguration.java:136) ~[spring-boot-autoconfigure-3.4.12.jar:3.4.12]
+	at org.springframework.boot.autoconfigure.data.redis.LettuceConnectionConfiguration.createConnectionFactory(LettuceConnectionConfiguration.java:117) ~[spring-boot-autoconfigure-3.4.12.jar:3.4.12]
+	at org.springframework.boot.autoconfigure.data.redis.LettuceConnectionConfiguration.redisConnectionFactory(LettuceConnectionConfiguration.java:94) ~[spring-boot-autoconfigure-3.4.12.jar:3.4.12]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:172) ~[spring-beans-6.2.14.jar:6.2.14]
+	... 134 common frames omitted
+Caused by: java.lang.ClassNotFoundException: org.apache.commons.pool2.impl.GenericObjectPoolConfig
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[na:na]
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188) ~[na:na]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[na:na]
+	... 144 common frames omitted
+
+2025-11-24T00:20:25.974+07:00  INFO 322094 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 322094 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:20:25.976+07:00 DEBUG 322094 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:20:25.977+07:00  INFO 322094 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:20:27.420+07:00  INFO 322094 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:20:27.425+07:00  INFO 322094 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:20:27.466+07:00  INFO 322094 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:20:28.306+07:00  INFO 322094 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T00:20:28.916+07:00  INFO 322094 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:20:29.244+07:00  INFO 322094 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T00:20:30.350+07:00 DEBUG 322094 --- [gateway-service] [main] s.c.g.f.f.c.LocalResponseCacheProperties : No TTL configuration found. Default TTL will be applied for cache entries: PT5M minutes
+2025-11-24T00:20:30.445+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2025-11-24T00:20:30.446+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2025-11-24T00:20:30.446+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2025-11-24T00:20:30.446+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2025-11-24T00:20:30.446+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2025-11-24T00:20:30.447+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2025-11-24T00:20:30.447+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2025-11-24T00:20:30.447+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2025-11-24T00:20:30.447+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2025-11-24T00:20:30.448+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2025-11-24T00:20:30.448+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-24T00:20:30.449+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-24T00:20:30.449+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2025-11-24T00:20:30.449+07:00  INFO 322094 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-24T00:20:31.052+07:00  INFO 322094 --- [gateway-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2025-11-24T00:20:31.091+07:00  INFO 322094 --- [gateway-service] [main] ctiveUserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 59e19818-cab0-43ca-b265-d08bd112acf4
+
+2025-11-24T00:20:33.806+07:00  WARN 322094 --- [gateway-service] [main] onfigReactiveWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2025-11-24T00:20:33.855+07:00  INFO 322094 --- [gateway-service] [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-11-24T00:20:33.873+07:00 ERROR 322094 --- [gateway-service] [main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2025-11-24T00:20:55.105+07:00  INFO 322661 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 322661 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:20:55.107+07:00 DEBUG 322661 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:20:55.108+07:00  INFO 322661 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:20:56.406+07:00  INFO 322661 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:20:56.409+07:00  INFO 322661 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:20:56.437+07:00  INFO 322661 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:20:56.751+07:00  INFO 322661 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T00:20:57.079+07:00  INFO 322661 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:20:57.313+07:00  INFO 322661 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T00:20:57.928+07:00 DEBUG 322661 --- [gateway-service] [main] s.c.g.f.f.c.LocalResponseCacheProperties : No TTL configuration found. Default TTL will be applied for cache entries: PT5M minutes
+2025-11-24T00:20:58.006+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2025-11-24T00:20:58.007+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2025-11-24T00:20:58.008+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-24T00:20:58.008+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-24T00:20:58.008+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2025-11-24T00:20:58.008+07:00  INFO 322661 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-24T00:20:58.398+07:00  INFO 322661 --- [gateway-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2025-11-24T00:20:58.432+07:00  INFO 322661 --- [gateway-service] [main] ctiveUserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 17d8dbe1-8d03-4343-80de-e56a12b93831
+
+2025-11-24T00:20:59.030+07:00  INFO 322661 --- [gateway-service] [main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8081 (http)
+2025-11-24T00:20:59.098+07:00 DEBUG 322661 --- [gateway-service] [main] o.s.c.g.filter.GatewayMetricsFilter      : New routes count: 0
+2025-11-24T00:20:59.102+07:00  INFO 322661 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Started GatewayApplication in 5.048 seconds (process running for 6.054)
+2025-11-24T00:27:44.969+07:00  INFO 322661 --- [gateway-service] [SpringApplicationShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2025-11-24T00:27:44.976+07:00  INFO 322661 --- [gateway-service] [netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete
+2025-11-24T00:28:10.594+07:00  INFO 327898 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 327898 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:28:10.596+07:00 DEBUG 327898 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:28:10.597+07:00  INFO 327898 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:28:12.315+07:00  INFO 327898 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:28:12.318+07:00  INFO 327898 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:28:12.352+07:00  INFO 327898 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 16 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:28:12.700+07:00  INFO 327898 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T00:28:13.029+07:00  INFO 327898 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:28:13.239+07:00  INFO 327898 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T00:28:13.855+07:00 DEBUG 327898 --- [gateway-service] [main] s.c.g.f.f.c.LocalResponseCacheProperties : No TTL configuration found. Default TTL will be applied for cache entries: PT5M minutes
+2025-11-24T00:28:14.036+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2025-11-24T00:28:14.036+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2025-11-24T00:28:14.036+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2025-11-24T00:28:14.036+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2025-11-24T00:28:14.037+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2025-11-24T00:28:14.037+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2025-11-24T00:28:14.037+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2025-11-24T00:28:14.037+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2025-11-24T00:28:14.037+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2025-11-24T00:28:14.038+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2025-11-24T00:28:14.038+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-24T00:28:14.038+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-24T00:28:14.038+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2025-11-24T00:28:14.039+07:00  INFO 327898 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-24T00:28:14.460+07:00  INFO 327898 --- [gateway-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2025-11-24T00:28:14.498+07:00  INFO 327898 --- [gateway-service] [main] ctiveUserDetailsServiceAutoConfiguration : 
+
+Using generated security password: fca7ac3e-b57d-49fd-8ae2-8600cba1f1b4
+
+2025-11-24T00:28:15.048+07:00  INFO 327898 --- [gateway-service] [main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8081 (http)
+2025-11-24T00:28:15.119+07:00 DEBUG 327898 --- [gateway-service] [main] o.s.c.g.filter.GatewayMetricsFilter      : New routes count: 0
+2025-11-24T00:28:15.121+07:00  INFO 327898 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Started GatewayApplication in 5.734 seconds (process running for 6.563)
+2025-11-24T00:30:14.407+07:00  INFO 327898 --- [gateway-service] [SpringApplicationShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2025-11-24T00:30:14.413+07:00  INFO 327898 --- [gateway-service] [netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete
+2025-11-24T00:30:19.913+07:00  INFO 330276 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 330276 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:30:19.915+07:00 DEBUG 330276 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:30:19.916+07:00  INFO 330276 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:30:21.120+07:00  INFO 330276 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:30:21.123+07:00  INFO 330276 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:30:21.157+07:00  INFO 330276 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:30:21.455+07:00  INFO 330276 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T00:30:21.750+07:00  INFO 330276 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:30:21.952+07:00  INFO 330276 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T00:30:22.557+07:00 DEBUG 330276 --- [gateway-service] [main] s.c.g.f.f.c.LocalResponseCacheProperties : No TTL configuration found. Default TTL will be applied for cache entries: PT5M minutes
+2025-11-24T00:30:22.617+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2025-11-24T00:30:22.617+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2025-11-24T00:30:22.617+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-24T00:30:22.618+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-24T00:30:22.619+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2025-11-24T00:30:22.619+07:00  INFO 330276 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-24T00:30:23.028+07:00  INFO 330276 --- [gateway-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2025-11-24T00:30:23.071+07:00  INFO 330276 --- [gateway-service] [main] ctiveUserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 9ec765da-8c28-49e9-920e-35b2c0ae40ad
+
+2025-11-24T00:30:23.668+07:00  INFO 330276 --- [gateway-service] [main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8081 (http)
+2025-11-24T00:30:23.744+07:00 DEBUG 330276 --- [gateway-service] [main] o.s.c.g.filter.GatewayMetricsFilter      : New routes count: 0
+2025-11-24T00:30:23.747+07:00  INFO 330276 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Started GatewayApplication in 4.42 seconds (process running for 4.885)
+2025-11-24T00:30:26.996+07:00  INFO 330276 --- [gateway-service] [SpringApplicationShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2025-11-24T00:30:27.002+07:00  INFO 330276 --- [gateway-service] [netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete
+2025-11-24T00:31:16.439+07:00  INFO 332022 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 332022 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:31:16.441+07:00 DEBUG 332022 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:31:16.442+07:00  INFO 332022 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:31:17.661+07:00  INFO 332022 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:31:17.665+07:00  INFO 332022 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:31:17.706+07:00  INFO 332022 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:31:18.286+07:00  INFO 332022 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T00:31:18.928+07:00  INFO 332022 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:31:19.273+07:00  INFO 332022 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T00:31:20.318+07:00 DEBUG 332022 --- [gateway-service] [main] s.c.g.f.f.c.LocalResponseCacheProperties : No TTL configuration found. Default TTL will be applied for cache entries: PT5M minutes
+2025-11-24T00:31:20.377+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2025-11-24T00:31:20.378+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2025-11-24T00:31:20.378+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2025-11-24T00:31:20.378+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2025-11-24T00:31:20.378+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2025-11-24T00:31:20.379+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2025-11-24T00:31:20.379+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2025-11-24T00:31:20.379+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2025-11-24T00:31:20.379+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2025-11-24T00:31:20.379+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2025-11-24T00:31:20.379+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-24T00:31:20.379+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-24T00:31:20.380+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2025-11-24T00:31:20.380+07:00  INFO 332022 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-24T00:31:20.774+07:00  INFO 332022 --- [gateway-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2025-11-24T00:31:20.812+07:00  INFO 332022 --- [gateway-service] [main] ctiveUserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 0ddf3472-e4f7-43fd-bac9-c035444a3a1a
+
+2025-11-24T00:31:21.366+07:00  INFO 332022 --- [gateway-service] [main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8081 (http)
+2025-11-24T00:31:21.430+07:00 DEBUG 332022 --- [gateway-service] [main] o.s.c.g.filter.GatewayMetricsFilter      : New routes count: 0
+2025-11-24T00:31:21.432+07:00  INFO 332022 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Started GatewayApplication in 5.573 seconds (process running for 6.038)
+2025-11-24T00:34:05.469+07:00  INFO 332022 --- [gateway-service] [SpringApplicationShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2025-11-24T00:34:05.484+07:00  INFO 332022 --- [gateway-service] [netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete
+2025-11-24T00:34:36.121+07:00  INFO 334301 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 334301 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T00:34:36.122+07:00 DEBUG 334301 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T00:34:36.123+07:00  INFO 334301 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T00:34:37.479+07:00  INFO 334301 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T00:34:37.482+07:00  INFO 334301 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T00:34:37.521+07:00  INFO 334301 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 0 Redis repository interfaces.
+2025-11-24T00:34:37.887+07:00  INFO 334301 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T00:34:38.210+07:00  INFO 334301 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T00:34:38.420+07:00  INFO 334301 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T00:34:39.070+07:00 DEBUG 334301 --- [gateway-service] [main] s.c.g.f.f.c.LocalResponseCacheProperties : No TTL configuration found. Default TTL will be applied for cache entries: PT5M minutes
+2025-11-24T00:34:39.134+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2025-11-24T00:34:39.135+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2025-11-24T00:34:39.135+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2025-11-24T00:34:39.135+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2025-11-24T00:34:39.135+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2025-11-24T00:34:39.136+07:00  INFO 334301 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-24T00:34:39.559+07:00  INFO 334301 --- [gateway-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2025-11-24T00:34:39.614+07:00  INFO 334301 --- [gateway-service] [main] ctiveUserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 9f3f7156-707c-4874-b665-ef6b8532819d
+
+2025-11-24T00:34:40.261+07:00  INFO 334301 --- [gateway-service] [main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8081 (http)
+2025-11-24T00:34:40.349+07:00 DEBUG 334301 --- [gateway-service] [main] o.s.c.g.filter.GatewayMetricsFilter      : New routes count: 0
+2025-11-24T00:34:40.351+07:00  INFO 334301 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Started GatewayApplication in 4.902 seconds (process running for 5.397)
+2025-11-24T00:39:07.591+07:00  INFO 334301 --- [gateway-service] [SpringApplicationShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2025-11-24T00:39:07.603+07:00  INFO 334301 --- [gateway-service] [netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete
+2025-11-24T10:37:45.496+07:00  INFO 10507 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Starting GatewayApplication using Java 21.0.8 with PID 10507 (/home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service/target/classes started by username1 in /home/username1/learn/backend/java/spring-boot-boilerplate/gateway-service)
+2025-11-24T10:37:45.502+07:00 DEBUG 10507 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Running with Spring Boot v3.4.12, Spring v6.2.14
+2025-11-24T10:37:45.505+07:00  INFO 10507 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : The following 1 profile is active: "dev"
+2025-11-24T10:37:49.812+07:00  INFO 10507 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-11-24T10:37:49.825+07:00  INFO 10507 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-11-24T10:37:49.940+07:00  INFO 10507 --- [gateway-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 41 ms. Found 0 Redis repository interfaces.
+2025-11-24T10:37:51.106+07:00  INFO 10507 --- [gateway-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e848ee1-d374-327e-99ce-be5b104ccf9b
+2025-11-24T10:37:52.242+07:00  INFO 10507 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Configuring custom gateway routes
+2025-11-24T10:37:52.801+07:00  INFO 10507 --- [gateway-service] [main] c.a.gateway.config.GatewayRouteConfig    : Creating RedisRateLimiter: replenishRate=100, burstCapacity=200
+2025-11-24T10:37:54.642+07:00 DEBUG 10507 --- [gateway-service] [main] s.c.g.f.f.c.LocalResponseCacheProperties : No TTL configuration found. Default TTL will be applied for cache entries: PT5M minutes
+2025-11-24T10:37:54.766+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2025-11-24T10:37:54.767+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2025-11-24T10:37:54.768+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2025-11-24T10:37:54.768+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2025-11-24T10:37:54.768+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2025-11-24T10:37:54.769+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2025-11-24T10:37:54.769+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2025-11-24T10:37:54.770+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2025-11-24T10:37:54.770+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2025-11-24T10:37:54.770+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2025-11-24T10:37:54.770+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2025-11-24T10:37:54.771+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2025-11-24T10:37:54.771+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2025-11-24T10:37:54.772+07:00  INFO 10507 --- [gateway-service] [main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2025-11-24T10:37:56.033+07:00  INFO 10507 --- [gateway-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2025-11-24T10:37:56.128+07:00  INFO 10507 --- [gateway-service] [main] ctiveUserDetailsServiceAutoConfiguration : 
+
+Using generated security password: e24b907a-c79e-403b-a71a-1263dfe48a3c
+
+2025-11-24T10:37:57.377+07:00  INFO 10507 --- [gateway-service] [main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8081 (http)
+2025-11-24T10:37:57.489+07:00 DEBUG 10507 --- [gateway-service] [main] o.s.c.g.filter.GatewayMetricsFilter      : New routes count: 0
+2025-11-24T10:37:57.493+07:00  INFO 10507 --- [gateway-service] [main] com.adycode.gateway.GatewayApplication   : Started GatewayApplication in 13.483 seconds (process running for 14.182)
+2025-11-24T10:56:45.670+07:00  INFO 10507 --- [gateway-service] [SpringApplicationShutdownHook] o.s.b.w.embedded.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2025-11-24T10:56:45.681+07:00  INFO 10507 --- [gateway-service] [netty-shutdown] o.s.b.w.embedded.netty.GracefulShutdown  : Graceful shutdown complete
